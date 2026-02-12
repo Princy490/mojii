@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    overflow:hidden;
+
+    background: linear-gradient(-45deg, #ff758c, #ff7eb3, #ff4d6d, #ff9a9e);
+    background-size:400% 400%;
+    animation: gradientBG 8s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+h1{
+    font-size:60px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    margin:10px;
+    cursor:pointer;
+}
+
+#yes{
+    background:white;
+    color:#ff4d6d;
+}
+
+#no{
+    background:#ff4d6d;
+    color:white;
+    position:absolute;
+}
+
+/* ❤️ HEART STYLE */
+.heart{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    transform: rotate(45deg);
+    animation: floatUp 4s linear infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-10px;
+    left:0;
+}
+
+.heart::after{
+    left:-10px;
+    top:0;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) rotate(45deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-800px) rotate(45deg);
+        opacity:0;
+    }
+}
+
+#loveMessage{
+    position:absolute;
+    font-size:50px;
+    color:white;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will You Be My Valentine? ❤️</h1>
+
+    <button id="yes" onclick="startLove()">Yes 💕</button>
+    <button id="no" onmouseover="moveNo()">No 😢</button>
+</div>
+
+<audio id="music">
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// YES CLICK ❤️
+function startLove(){
+
+    document.body.innerHTML += 
+    "<div id='loveMessage'>I Love You ❤️</div>";
+
+    document.getElementById("music").play();
+
+    // Create hearts
+    setInterval(createHeart, 200);
+}
+
+function createHeart(){
+
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.bottom = "0px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+
+
+// Escape NO 😜
+function moveNo(){
+    let btn = document.getElementById("no");
+
+    let width = window.innerWidth - 100;
+    let height = window.innerHeight - 100;
+
+    btn.style.left = Math.random()*width + "px";
+    btn.style.top = Math.random()*height + "px";
+}
+
+</script>
+
+</body>
+</html>
